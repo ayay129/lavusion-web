@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f5f5f7" />
-  <meta name="description" content="览悟找图 Basic、Plus、Pro 订阅价格与功能对比。支持月付、季付、年付，新用户可免费试用 7 天。" />
+  <meta name="description" content="览悟找图 Basic、Plus、Pro 订阅价格与功能对比。支持月付、年付，年付立省 33%，新用户可免费试用 7 天。" />
   <title>价格 · 览悟找图</title>
   <link rel="stylesheet" href="./css/common.css?v=20260924" />
   <link rel="stylesheet" href="./css/pricing.css" />
@@ -42,8 +42,7 @@
       <div class="billing-switch-wrap">
         <div class="billing-switch" role="group" aria-label="计费周期">
           <button type="button" data-billing="monthly" aria-pressed="true">月付</button>
-          <button type="button" data-billing="quarterly" aria-pressed="false">季付</button>
-          <button type="button" data-billing="yearly" aria-pressed="false">年付</button>
+          <button type="button" data-billing="yearly" aria-pressed="false">年付 <span class="billing-discount">立省 33%</span></button>
         </div>
       </div>
       <p class="pricing-payment-note"><strong class="pricing-payment-method"><span aria-hidden="true">●</span>目前仅支持微信支付</strong></p>
@@ -54,33 +53,36 @@
       <article class="plan-card reveal">
         <p class="plan-tier">BASIC</p><h2>Basic版</h2><p class="plan-desc">适合基础搜图和轻量人脸搜索</p>
         <div class="plan-price"><span class="currency">¥</span><strong data-price-tier="basic">14.90</strong><span class="period" data-price-period>/ 月</span></div>
+        <p class="plan-savings" data-price-savings="basic" hidden></p>
         <div class="plan-features"><div class="plan-feature"><i class="feature-check">✓</i><span>轻量 找图 + 人脸模型</span></div></div>
       </article>
 
       <article class="plan-card reveal">
         <p class="plan-tier">PLUS</p><h2>Plus版</h2><p class="plan-desc">适合日常图库和更高精度搜索</p>
         <div class="plan-price"><span class="currency">¥</span><strong data-price-tier="plus">24.90</strong><span class="period" data-price-period>/ 月</span></div>
+        <p class="plan-savings" data-price-savings="plus" hidden></p>
         <div class="plan-features">
           <div class="plan-feature"><i class="feature-check">✓</i><span>轻量 找图 + 人脸模型</span></div>
           <div class="plan-feature"><i class="feature-check">✓</i><span>标准 找图 + 人脸模型</span></div>
-          <div class="plan-feature" data-min-period="quarterly"><i class="feature-check">✓</i><span>高精度 找图模型</span><em class="feature-gate"></em></div>
+          <div class="plan-feature"><i class="feature-check">✓</i><span>高精度 找图模型</span></div>
         </div>
       </article>
 
       <article class="plan-card reveal">
         <p class="plan-tier">PRO</p><h2>Pro版</h2><p class="plan-desc">适合专业图库、大图库和多设备使用</p>
         <div class="plan-price"><span class="currency">¥</span><strong data-price-tier="pro">39.90</strong><span class="period" data-price-period>/ 月</span></div>
+        <p class="plan-savings" data-price-savings="pro" hidden></p>
         <div class="plan-features">
           <div class="plan-feature"><i class="feature-check">✓</i><span>轻量 找图 + 人脸模型</span></div>
           <div class="plan-feature"><i class="feature-check">✓</i><span>标准 找图 + 人脸模型</span></div>
           <div class="plan-feature"><i class="feature-check">✓</i><span>高精度 找图 + 人脸模型</span></div>
-          <div class="plan-feature" data-min-period="quarterly"><i class="feature-check">✓</i><span>超高精度 找图模型</span><em class="feature-gate"></em></div>
-          <div class="plan-feature" data-min-period="yearly"><i class="feature-check">✓</i><span>超高精度 人脸模型</span><em class="feature-gate"></em></div>
+          <div class="plan-feature"><i class="feature-check">✓</i><span>超高精度 找图模型</span></div>
+          <div class="plan-feature"><i class="feature-check">✓</i><span>超高精度 人脸模型</span></div>
         </div>
       </article>
     </section>
 
-    <p class="pricing-footnote section-shell">价格以人民币计。购买与授权激活在览悟找图客户端内完成。</p>
+    <p class="pricing-footnote section-shell">价格以人民币计，购买与授权激活在览悟找图客户端内完成。5 台以上团队采购请联系 <a href="mailto:admin@ilavu.com.cn">admin@ilavu.com.cn</a>。</p>
 
     <!-- ========================= Download ========================= -->
     <section class="pricing-download section-shell reveal" id="download">
@@ -115,7 +117,7 @@
       <div class="flow-steps">
         <div class="flow-step"><b>1. 下载并登录</b><span>安装览悟找图，使用邮箱登录</span></div>
         <div class="flow-step"><b>2. 免费试用</b><span>新用户可先使用 7 天</span></div>
-        <div class="flow-step"><b>3. 选择套餐</b><span>选择版本与月付、季付或年付</span></div>
+        <div class="flow-step"><b>3. 选择套餐</b><span>选择版本与月付或年付</span></div>
         <div class="flow-step"><b>4. 支付并激活</b><span>微信扫码支付，完成后自动激活本机</span></div>
       </div>
     </section>
@@ -124,8 +126,8 @@
     <section class="pricing-faq section-shell reveal">
       <p class="pricing-eyebrow">FAQ</p><h2>常见问题</h2>
       <div class="faq-list">
-        <div class="faq-item"><h3>Basic、Plus、Pro 有什么区别？</h3><p>主要区别在可用的找图、人脸模型等级，以及部分高级模型对计费周期的要求。你可以先从 Basic 或试用开始，再按需要升级。</p></div>
-        <div class="faq-item"><h3>为什么有些模型需要季付或年付？</h3><p>部分高精度与超高精度模型只在更长周期套餐中开放。切换上方计费周期后，卡片会直接显示当前可用能力。</p></div>
+        <div class="faq-item"><h3>Basic、Plus、Pro 有什么区别？</h3><p>主要区别在于可用的找图和人脸识别模型精度，以及允许同时授权的设备数量（1 / 2 / 3 台）。你可以先从试用或 Basic 开始，后续随时升级。</p></div>
+        <div class="faq-item"><h3>月付和年付有什么区别？</h3><p>同一档位下月付和年付解锁完全相同的全部模型与设备名额，年付立省 33%（相当于每月最低 ¥9.9 起）。</p></div>
         <div class="faq-item"><h3>图片会上传到服务器吗？</h3><p>不会。图片索引、模型运行和搜索都在你的电脑本地完成。</p></div>
         <div class="faq-item"><h3>在哪里购买？</h3><p>当前购买入口在览悟找图客户端内。选择套餐后生成订单，目前仅支持微信支付，支付完成会自动激活授权。</p></div>
       </div>
