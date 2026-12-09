@@ -52,9 +52,9 @@ if (wecomTriggers.length > 0) {
       <h2 id="wecom-modal-title">添加览悟找图客服</h2>
       <p class="wecom-modal-desc">微信扫一扫，获取一对一安装协助、问题反馈与团队采购咨询。</p>
       <div class="wecom-modal-qr">
-        <img src="./assets/images/wecom-support-qr.png" alt="览悟找图官方企业微信客服二维码" width="200" height="200" />
+        <img src="./assets/images/wechat-support-qr.png" alt="览悟找图官方微信客服二维码" width="200" height="200" />
       </div>
-      <p class="wecom-modal-entity">企业微信认证 · 览悟信息技术工作室</p>
+      <p class="wecom-modal-entity">官方微信 · 览悟智能</p>
       <p class="wecom-modal-alt">也可发送邮件至 <a href="mailto:admin@ilavu.com.cn">admin@ilavu.com.cn</a></p>
     </section>
   `;
