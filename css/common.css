@@ -169,6 +169,168 @@ body {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-links .footer-link-button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: #424245;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.footer-links .footer-link-button:hover {
+  color: #000;
+}
+
+.inline-wecom-link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.privacy-contact-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.privacy-contact-group .privacy-contact {
+  margin-top: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.privacy-contact-group .privacy-contact-primary {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.wecom-modal[hidden] {
+  display: none;
+}
+
+.wecom-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.wecom-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 20, .42);
+  backdrop-filter: blur(8px);
+}
+
+.wecom-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(368px, calc(100vw - 32px));
+  background: #fff;
+  border: 1px solid rgba(17, 17, 20, .08);
+  border-radius: 26px;
+  padding: 30px 26px 24px;
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .18);
+}
+
+.wecom-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #f5f5f7;
+  color: #424245;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.wecom-modal-close:hover {
+  background: #e8e8ed;
+  color: #111;
+}
+
+.wecom-modal-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--blue);
+}
+
+.wecom-modal-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  color: var(--text);
+}
+
+.wecom-modal-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.wecom-modal-qr {
+  display: inline-block;
+  margin: 18px auto 12px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid rgba(17, 17, 20, .08);
+  border-radius: 18px;
+}
+
+.wecom-modal-qr img {
+  display: block;
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+}
+
+.wecom-modal-entity {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #424245;
+}
+
+.wecom-modal-alt {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.wecom-modal-alt a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.wecom-modal-alt a:hover {
+  text-decoration: underline;
 }
 
 .copyright {
