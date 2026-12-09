@@ -25,3 +25,19 @@ body.pricing-page{background:#f5f5f7}.pricing-page .site-header{background:rgba(
 @media(max-width:600px){.pricing-download{margin-top:36px;padding:26px;align-items:stretch;flex-direction:column}.pricing-download .download-picker,.pricing-download .download-trigger{width:100%}.pricing-download .download-menu{left:0;right:auto;width:100%;transform-origin:top left}}
 
 .billing-switch button[data-billing="yearly"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.billing-discount{color:#28794a;font-size:10px;font-weight:700}.plan-savings{margin:-18px 0 22px;color:#28794a;font-size:12px;font-weight:600}.plan-savings[hidden]{display:none}
+.plan-tier-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.plan-tier-row .plan-tier{margin:0}
+.plan-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#eef4ff;border:1px solid #d5e4ff;color:#1d5bd6;font-size:11px;font-weight:650;white-space:nowrap}
+.enterprise-card{margin-top:-42px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;background:#fff;border:1px solid rgba(17,17,20,.08);border-radius:28px}
+.enterprise-copy{max-width:660px}
+.enterprise-eyebrow{margin:0 0 8px;color:#1d5bd6;font-size:11px;font-weight:700;letter-spacing:.06em}
+.enterprise-copy h2{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.03em}
+.enterprise-copy p{margin:9px 0 0;color:#6e6e73;font-size:14px;line-height:1.6}
+.enterprise-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+.enterprise-cta{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 22px;background:#111;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:opacity .2s;white-space:nowrap}
+.enterprise-cta:hover{opacity:.84}
+.enterprise-mail{color:#85858a;font-size:12px;text-decoration:none}
+.enterprise-mail:hover{color:#111;text-decoration:underline}
+.pricing-footnote{margin:22px auto 0}
+@media(max-width:900px){.enterprise-card{margin-top:20px;flex-direction:column;align-items:flex-start;padding:26px}.enterprise-actions{align-items:flex-start}}
+@media(max-width:600px){.pricing-footnote{margin-top:18px}}
