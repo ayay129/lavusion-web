@@ -1,15 +1,57 @@
 // =========================================================
-// Download configuration
+// Download configuration & live lavu_auth release hydration
 // =========================================================
-const downloadConfig = window.LAVUSION_CONFIG?.downloads ?? {};
+let currentDownloads = { ...(window.LAVUSION_CONFIG?.downloads ?? {}) };
 
-document.querySelectorAll('[data-download-platform]').forEach((link) => {
-  const platform = link.dataset.downloadPlatform;
-  const url = downloadConfig[platform];
-  if (url) link.href = url;
-  const appVersion = url?.split(/[?#]/, 1)[0].match(/\/version(\d+(?:\.\d+)+)\//)?.[1];
-  if (appVersion) link.querySelector('.download-menu-copy b')?.append(` · v${appVersion}`);
-});
+function applyDownloadConfig(cfg) {
+  const merged = cfg || {};
+  if (merged.downloads && typeof merged.downloads === 'object') {
+    currentDownloads = { ...currentDownloads, ...merged.downloads };
+  }
+
+  const version = String(merged.version || window.LAVUSION_CONFIG?.version || '').trim();
+
+  document.querySelectorAll('[data-download-platform]').forEach((link) => {
+    const platform = link.dataset.downloadPlatform;
+    const url = currentDownloads[platform];
+    if (url) link.href = url;
+    const platformVersion =
+      (merged.versions && merged.versions[platform]) ||
+      url?.split(/[?#]/, 1)[0].match(/\/version(\d+(?:\.\d+)+)\//)?.[1] ||
+      version;
+
+    const titleEl = link.querySelector('.download-menu-copy b');
+    if (titleEl) {
+      if (!titleEl.dataset.baseLabel) {
+        titleEl.dataset.baseLabel = titleEl.textContent.trim();
+      }
+      titleEl.textContent = platformVersion
+        ? `${titleEl.dataset.baseLabel} · v${platformVersion}`
+        : titleEl.dataset.baseLabel;
+    }
+  });
+
+  if (version) {
+    document.querySelectorAll('[data-download-version]').forEach((element) => {
+      element.textContent = version;
+    });
+    document.querySelectorAll('[data-windows-download-version]').forEach((element) => {
+      element.textContent = version;
+    });
+  }
+}
+
+window.__applyLavusionManifest = applyDownloadConfig;
+applyDownloadConfig(window.LAVUSION_CONFIG);
+
+if (window.LAVUSION_CONFIG?.manifestScriptUrl) {
+  const manifestUrl = window.LAVUSION_CONFIG.manifestScriptUrl;
+  const sep = manifestUrl.includes('?') ? '&' : '?';
+  const manifestScript = document.createElement('script');
+  manifestScript.async = true;
+  manifestScript.src = `${manifestUrl}${sep}t=${Math.floor(Date.now() / 60000)}`;
+  document.head.appendChild(manifestScript);
+}
 
 // =========================================================
 // Download dropdown
@@ -57,7 +99,7 @@ const closeWindowsDownloadModal = () => {
 
 windowsDownloadLink?.addEventListener('click', (event) => {
   event.preventDefault();
-  pendingWindowsDownloadUrl = downloadConfig.windows || windowsDownloadLink.href;
+  pendingWindowsDownloadUrl = currentDownloads.windows || windowsDownloadLink.href;
   closeDownloadMenu();
   if (!windowsDownloadModal) {
     if (pendingWindowsDownloadUrl) window.location.href = pendingWindowsDownloadUrl;
