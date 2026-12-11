@@ -1,8 +1,8 @@
 const pricingData = {
-  monthly: { suffix: '/ 月', basic: '14.90', plus: '24.90', pro: '39.90' },
-  yearly: { suffix: '/ 年', basic: '119', plus: '199', pro: '319' },
+  monthly: { suffix: '/ 月', basic: '19.90', plus: '29.90', pro: '59.90' },
+  yearly: { suffix: '/ 年', basic: '159', plus: '239', pro: '479' },
 };
-const annualSavings = { basic: '¥59.80', plus: '¥99.80', pro: '¥159.80' };
+const annualSavings = { basic: '¥79.80', plus: '¥119.80', pro: '¥239.80' };
 const buttons = [...document.querySelectorAll('[data-billing]')];
 const priceEls = [...document.querySelectorAll('[data-price-tier]')];
 const periodEls = [...document.querySelectorAll('[data-price-period]')];
